@@ -1,0 +1,26 @@
+{
+  "name": "adblocker",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Manifest V3 content blocker for Chrome with uBlock Origin-compatible filters, YouTube and Twitch ad blocking.",
+  "license": "GPL-3.0-or-later",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rockenrooster/AdBlocker.git"
+  },
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "build:refresh": "node tools/build.mjs --refresh",
+    "test": "node --test \"tools/test/*.test.mjs\"",
+    "test:scriptlets": "node tools/e2e/scriptlets.mjs",
+    "test:e2e": "node tools/e2e/extension.mjs local",
+    "test:live": "node tools/e2e/extension.mjs youtube twitch",
+    "update": "node tools/update.mjs",
+    "test:features": "node tools/e2e/features.mjs",
+    "test:selfupdate": "node tools/e2e/selfupdate.mjs"
+  },
+  "devDependencies": {
+    "puppeteer": "^26.3.0"
+  }
+}

@@ -1,0 +1,105 @@
+/* AdBlocker shared UI styles: compact, readable, high-contrast states. */
+:root {
+    --bg: #ffffff;
+    --bg-2: #f3f4f6;
+    --bg-3: #e5e7eb;
+    --fg: #111827;
+    --fg-2: #4b5563;
+    --border: #cbd0d6;
+    --accent: #c8232b;
+    --accent-hover: #a91c23;
+    --accent-press: #8a151b;
+    --accent-fg: #ffffff;
+    --ok: #15803d;
+    --ok-bg: #dcfce7;
+    --warn: #b45309;
+    --warn-bg: #fef3c7;
+    --off: #6b7280;
+    --focus: #2563eb;
+    --hover: #e3e7ec;
+    --press: #cfd5dc;
+    --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+    color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg: #17181b;
+        --bg-2: #202226;
+        --bg-3: #2b2e33;
+        --fg: #f3f4f6;
+        --fg-2: #a6adb7;
+        --border: #3b3f46;
+        --accent: #e0383f;
+        --accent-hover: #f05158;
+        --accent-press: #c62a31;
+        --ok: #4ade80;
+        --ok-bg: #12301d;
+        --warn: #fbbf24;
+        --warn-bg: #3a2d0c;
+        --off: #9ca3af;
+        --focus: #60a5fa;
+        --hover: #2e3237;
+        --press: #3b4047;
+    }
+}
+* { box-sizing: border-box; }
+html, body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font: 13px/1.4 system-ui, "Segoe UI", sans-serif;
+}
+a { color: var(--focus); }
+h1, h2, h3 { margin: 0; font-weight: 650; }
+.muted { color: var(--fg-2); }
+.mono { font-family: var(--mono); }
+.hidden { display: none !important; }
+
+button, .btn {
+    font: inherit;
+    color: var(--fg);
+    background: var(--bg-2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 5px 11px;
+    cursor: pointer;
+    transition: background-color .08s, border-color .08s, transform .05s;
+}
+button:hover, .btn:hover { background: var(--hover); border-color: var(--fg-2); }
+button:active, .btn:active { background: var(--press); transform: translateY(1px); }
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, .btn:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 1px;
+}
+button.primary {
+    background: var(--accent);
+    color: var(--accent-fg);
+    border-color: var(--accent);
+}
+button.primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+button.primary:active { background: var(--accent-press); }
+button:disabled { opacity: .5; cursor: default; transform: none; }
+
+input[type="text"], input[type="search"], select, textarea {
+    font: inherit;
+    color: var(--fg);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 4px 7px;
+}
+input[type="checkbox"] { width: 15px; height: 15px; accent-color: var(--accent); cursor: pointer; }
+label { cursor: pointer; }
+
+.badge {
+    display: inline-block;
+    padding: 0 6px;
+    border-radius: 9px;
+    background: var(--bg-3);
+    color: var(--fg-2);
+    font-size: 11px;
+    line-height: 17px;
+}
+.notice { padding: 6px 9px; border-radius: 6px; background: var(--warn-bg); color: var(--warn); }
+.ok { color: var(--ok); }
+.err-text { color: var(--accent); }

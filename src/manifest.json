@@ -1,0 +1,99 @@
+{
+  "manifest_version": 3,
+  "name": "AdBlocker",
+  "short_name": "AdBlocker",
+  "version": "1.0.0",
+  "description": "Fast, efficient content blocker: uBlock Origin-compatible filters, element picker, logger, YouTube and Twitch ad blocking.",
+  "minimum_chrome_version": "141",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_popup": "ui/popup.html",
+    "default_title": "AdBlocker",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png"
+    }
+  },
+  "background": {
+    "service_worker": "background/sw.js",
+    "type": "module"
+  },
+  "options_ui": {
+    "page": "ui/dashboard.html",
+    "open_in_tab": true
+  },
+  "permissions": [
+    "declarativeNetRequest",
+    "declarativeNetRequestFeedback",
+    "scripting",
+    "storage",
+    "unlimitedStorage",
+    "tabs",
+    "webNavigation",
+    "webRequest",
+    "contextMenus",
+    "contentSettings",
+    "privacy",
+    "alarms",
+    "idle",
+    "proxy",
+    "webRequestAuthProvider"
+  ],
+  "optional_permissions": [
+    "userScripts"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "content/cosmetic.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_origin_as_fallback": true
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "web_accessible_resources/*"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    },
+    {
+      "resources": [
+        "ui/urlskip.html"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ],
+  "commands": {
+    "launch-picker": {
+      "description": "Block an element (element picker)",
+      "suggested_key": {
+        "default": "Alt+Shift+B"
+      }
+    },
+    "launch-zapper": {
+      "description": "Remove an element temporarily (element zapper)",
+      "suggested_key": {
+        "default": "Alt+Shift+Z"
+      }
+    }
+  },
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAjTTfEHW4ij7vwItwVlzq1/3YBUaH6+B8pquRivGzWlJk/pbNKUKOXEAJIBJvnH6bImg43OVptrrNkVvmf0xUInkpodcVynKo9gb7FjBcMzUPhS+ZZA8NrpHYONbYwnZ1so0CvYqHbd+M5x70pxusAt2jLxZ5mCf1fGqKbtC6tD0BLpoK4NWN5IVVQw3eGYriz9/+qmE7LjbqLfZhT88d4gPqb8AOupa6zURE/05paxOT3FDhPMWr6+Vv7blegb1hAlXUgtKL/21akl6mDVWVsYvTIooxBzeMMv+Wtyb2fvuBZToT6jaRAW9ybx6H4jDAysvCjPOo6qHVA7NXHe8ByQIDAQAB"
+}

@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.cache/
+keys/
+*.pem
+*.crx
+.backups/
+dist-dev/
+release/
+installer/target/
+installer/adblocker.ico
+.codegraph/
+resumeClaude.ps1

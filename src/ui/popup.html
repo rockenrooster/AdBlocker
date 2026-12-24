@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AdBlocker</title>
+<link rel="stylesheet" href="common.css">
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<header>
+    <img src="../icons/icon-32.png" alt="" width="18" height="18">
+    <h1>AdBlocker</h1>
+    <button id="openDashboard" class="icon-btn" title="Dashboard: settings, filter lists, my filters">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.5 7.5 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.6 7.6 0 0 0-1.7-1L15 3.5h-4l-.4 2.5a7.6 7.6 0 0 0-1.7 1l-2.4-1-2 3.4 2 1.6a7.5 7.5 0 0 0 0 2l-2 1.6 2 3.4 2.4-1a7.6 7.6 0 0 0 1.7 1l.4 2.5h4l.4-2.5a7.6 7.6 0 0 0 1.7-1l2.4 1 2-3.4zM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg>
+    </button>
+</header>
+
+<main id="main">
+    <section id="site">
+        <div id="hostname" class="mono" title="">—</div>
+        <button id="power" class="power" title="Turn filtering off/on for this site">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M12 3v8M6.6 6.6a7.5 7.5 0 1 0 10.8 0"/></svg>
+            <span id="powerLabel">Protection on</span>
+        </button>
+        <div id="reloadHint" class="notice hidden">
+            Changes apply after a reload. <button id="reload">Reload page</button>
+        </div>
+    </section>
+
+    <section id="stats">
+        <div class="stat"><span class="num" id="blocked">0</span><span class="lbl">blocked on this page</span></div>
+        <div class="stat"><span class="num" id="lifetime">0</span><span class="lbl">blocked since install</span></div>
+    </section>
+
+    <section id="tools">
+        <button id="picker" title="Pick an element on the page and create a filter for it (Alt+Shift+B)">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="6" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+            Block element
+        </button>
+        <button id="zapper" title="Remove an element until the page is reloaded (Alt+Shift+Z)">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>
+            Zap element
+        </button>
+        <button id="logger" title="Open the network request logger for this tab">
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 6h16M4 12h16M4 18h10"/></svg>
+            Logger
+        </button>
+    </section>
+
+    <section id="switches">
+        <h2>On this site</h2>
+        <label class="switch"><input type="checkbox" data-switch="noPopups"><span>Block all pop-ups</span></label>
+        <label class="switch"><input type="checkbox" data-switch="noLargeMedia"><span>Block audio/video media</span></label>
+        <label class="switch"><input type="checkbox" data-switch="noFonts"><span>Block remote fonts</span></label>
+        <label class="switch"><input type="checkbox" data-switch="noCosmetic"><span>Disable cosmetic filtering</span></label>
+        <label class="switch"><input type="checkbox" data-switch="noScriptlets"><span>Disable scriptlets</span></label>
+        <label class="switch"><input type="checkbox" data-switch="noScripting"><span>Disable JavaScript</span></label>
+    </section>
+
+    <section id="firewall" class="hidden">
+        <div class="fw-head">
+            <h2 title="Dynamic filtering: block or allow requests by type or by hostname, for all sites or for this site. Rules override filter lists.">Dynamic filtering</h2>
+            <span id="fwPending" class="badge hidden" title="Temporary changes, lost when the browser closes unless saved">0 unsaved</span>
+            <button id="fwSave" title="Save the changes made for this site (permanent rules)" disabled>Save</button>
+            <button id="fwRevert" title="Undo the unsaved changes made for this site" disabled>Revert</button>
+        </div>
+        <table id="fwTable">
+            <thead><tr><th></th><th class="n" title="Requests made by this page (blocked)">Req.</th><th title="Rules for all sites">All sites</th><th title="Rules for this site only">This site</th></tr></thead>
+            <tbody id="fwBody"></tbody>
+        </table>
+        <div id="fwMenu" class="fw-menu hidden" role="menu">
+            <button data-action="block" class="fw-b">Block</button>
+            <button data-action="allow" class="fw-a">Allow</button>
+            <button data-action="noop" class="fw-n" title="No-op: ignore less specific dynamic rules; filter lists decide">No-op</button>
+            <button data-action="" title="Remove this rule">Clear</button>
+        </div>
+    </section>
+
+    <details id="domainsBox">
+        <summary>Blocked domains <span id="domainCount" class="badge">0</span></summary>
+        <ul id="domains"></ul>
+    </details>
+</main>
+
+<div id="unsupported" class="hidden">
+    <p class="muted">AdBlocker does not filter this page.</p>
+</div>
+
+<script src="popup.js" type="module"></script>
+</body>
+</html>

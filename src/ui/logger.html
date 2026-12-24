@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AdBlocker – Logger</title>
+<link rel="icon" href="../icons/icon-32.png">
+<link rel="stylesheet" href="common.css">
+<link rel="stylesheet" href="logger.css">
+</head>
+<body>
+<header>
+    <h1>Logger</h1>
+    <select id="tabFilter" title="Show requests of this tab only"></select>
+    <select id="statusFilter" title="Show only these requests">
+        <option value="all">All requests</option>
+        <option value="blocked">Blocked</option>
+        <option value="redirected">Redirected / modified</option>
+        <option value="allowed">Allowed</option>
+        <option value="filtered">Matched a filter</option>
+    </select>
+    <input id="textFilter" type="search" placeholder="Filter by URL, type, filter…" spellcheck="false">
+    <button id="pause" title="Pause/resume logging">Pause</button>
+    <button id="clear" title="Clear the log">Clear</button>
+    <span id="count" class="muted"></span>
+</header>
+<div id="hint" class="notice hidden"></div>
+<table>
+    <thead><tr><th class="c-time">Time</th><th class="c-tab">Tab</th><th class="c-type">Type</th><th class="c-status">Status</th><th class="c-url">URL</th><th class="c-filter">Filter</th></tr></thead>
+    <tbody id="rows"></tbody>
+</table>
+<script src="logger.js" type="module"></script>
+</body>
+</html>

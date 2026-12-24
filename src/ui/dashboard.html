@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AdBlocker – Dashboard</title>
+<link rel="icon" href="../icons/icon-32.png">
+<link rel="stylesheet" href="common.css">
+<link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+<header>
+    <img src="../icons/icon-48.png" alt="" width="26" height="26">
+    <h1>AdBlocker</h1>
+    <nav id="tabs" role="tablist">
+        <button role="tab" data-pane="settings" class="active">Settings</button>
+        <button role="tab" data-pane="lists">Filter lists</button>
+        <button role="tab" data-pane="custom">My filters</button>
+        <button role="tab" data-pane="rules">My rules</button>
+        <button role="tab" data-pane="trusted">Trusted sites</button>
+        <button role="tab" data-pane="about">About</button>
+    </nav>
+</header>
+
+<div id="globalError" class="notice hidden"></div>
+
+<main>
+<!-- Settings -->
+<section id="pane-settings" class="pane active">
+    <div class="card">
+        <h2>General</h2>
+        <label class="row"><input type="checkbox" data-setting="showBadge"> Show the number of blocked requests on the toolbar icon</label>
+        <label class="row"><input type="checkbox" data-setting="contextMenu"> Add "Block element…" to the page context menu</label>
+        <label class="row"><input type="checkbox" data-setting="cosmeticFiltering"> Cosmetic filtering (hide ad elements on pages)</label>
+        <label class="row"><input type="checkbox" data-setting="popupBlocking"> Block unwanted pop-ups (pop-up filters)</label>
+        <label class="row"><input type="checkbox" data-setting="strictBlocking"> Strict blocking: warn before opening a blocked site</label>
+        <label class="row"><input type="checkbox" data-setting="advancedUser"> I am an advanced user: show dynamic filtering in the popup</label>
+    </div>
+    <div class="card">
+        <h2>Privacy</h2>
+        <label class="row"><input type="checkbox" data-setting="noPrefetch"> Disable pre-fetching (prevents connections for blocked network requests)</label>
+        <label class="row"><input type="checkbox" data-setting="noHyperlinkAuditing"> Disable hyperlink auditing (<span class="mono">&lt;a ping&gt;</span>)</label>
+        <label class="row"><input type="checkbox" data-setting="webrtcNoLeak"> Prevent WebRTC from leaking local IP addresses</label>
+        <label class="row"><input type="checkbox" data-setting="blockCspReports"> Block CSP reports</label>
+    </div>
+    <div class="card">
+        <h2>YouTube</h2>
+        <label class="row"><input type="checkbox" data-setting="youtube"> Dedicated YouTube protections</label>
+        <label class="row"><input type="checkbox" data-setting="youtubeSkipper"> Fallback: skip/fast-forward any video ad that gets through</label>
+        <p class="muted small">Video ads are removed from YouTube's data by the filter lists' scriptlets; the fallback catches whatever slips through.</p>
+    </div>
+    <div class="card">
+        <h2>Twitch</h2>
+        <label class="row"><input type="checkbox" data-setting="twitch"> Block Twitch stream ads</label>
+        <label class="row"><input type="checkbox" data-setting="twitchBanner"> Show a small notice over the player while an ad break is blocked</label>
+        <label class="row"><input type="checkbox" data-setting="twitchRecording"> During commercial breaks, show the stream from the broadcast's recording (about 15 s behind live)</label>
+        <p class="muted small">Ads never play. A commercial break run by the streamer reaches every viewer (except in countries where
+        Twitch runs no ads). During one, AdBlocker shows the stream from the broadcast's recording, which Twitch updates within
+        seconds: you see the break's part of the stream a few seconds late, then the live stream again. Channels which keep no
+        recordings show a countdown instead. With a proxy (below), the live stream itself keeps playing.</p>
+        <h3 class="sub">Proxy for commercial breaks (optional)</h3>
+        <p class="small muted">Streamers' commercial breaks reach every viewer, except in countries where Twitch runs no ads.
+        With a proxy in such a country (your own server or a provider you trust), AdBlocker sends only Twitch's video
+        <i>playlist</i> requests through it, and commercial breaks show the stream. The video itself and all other sites don't use
+        the proxy, and if the proxy fails Twitch is reached directly. The proxy's operator can see which channels you watch.</p>
+        <div class="inline">
+            <input type="text" id="twitchProxy" spellcheck="false" placeholder="https://proxy.example:443  or  socks5://user:password@host:1080">
+            <button id="saveTwitchProxy">Save</button>
+        </div>
+        <label class="row small"><input type="checkbox" data-setting="twitchPublicProxy"> Without a proxy of your own: use TTV LOL PRO's
+            public proxy (<span class="mono">chromium.api.cdn-perfprod.com</span>, run by that project for this purpose; it sees which Twitch
+            servers you connect to, not the content, which stays encrypted)</label>
+        <p id="twitchProxyStatus" class="small"></p>
+    </div>
+    <div class="card">
+        <h2>Custom scriptlets</h2>
+        <p id="userScriptsStatus" class="small"></p>
+        <p class="muted small">Scriptlet filters in "My filters" (<span class="mono">example.com##+js(...)</span>) are injected most reliably with Chrome's user scripts API.
+        Click the button, then enable <b>Allow user scripts</b> on the extension's details page (chrome://extensions → AdBlocker → Details).</p>
+        <button id="enableUserScripts">Allow user scripts…</button>
+    </div>
+    <div class="card">
+        <h2>Backup</h2>
+        <div class="buttons">
+            <button id="exportBtn">Back up to file…</button>
+            <button id="importBtn">Restore from file…</button>
+            <button id="resetBtn">Reset to defaults…</button>
+            <input type="file" id="importFile" accept="application/json,.json" class="hidden">
+        </div>
+        <p id="backupStatus" class="small muted"></p>
+        <h3 class="sub">Cloud storage (Chrome Sync)</h3>
+        <p class="small muted">Copy your filters, rules, trusted sites and settings to your Chrome account, and get them back on another computer.</p>
+        <div class="buttons">
+            <button id="cloudPush" title="Save to Chrome Sync, replacing what is there">Push to cloud</button>
+            <button id="cloudPull" title="Replace the current settings with the ones in Chrome Sync">Pull from cloud</button>
+        </div>
+        <p id="cloudStatus" class="small muted"></p>
+    </div>
+</section>
+
+<!-- Filter lists -->
+<section id="pane-lists" class="pane">
+    <div class="toolbar">
+        <div>
+            <span id="rulesSummary" class="muted"></span>
+        </div>
+        <div class="buttons">
+            <button id="applyLists" class="primary" disabled>Apply changes</button>
+        </div>
+    </div>
+    <div id="listGroups"></div>
+    <div class="card">
+        <h2>Import filter lists</h2>
+        <p class="small muted">Any filter list in uBlock Origin / Adblock Plus syntax or hosts-file format: one URL per line.
+        Imported lists are updated daily and treated as untrusted (as in uBO).</p>
+        <textarea id="importedLists" spellcheck="false" wrap="off" rows="3" placeholder="https://example.org/filters.txt"></textarea>
+        <div class="buttons">
+            <button id="applyImported" class="primary" disabled>Apply</button>
+            <button id="refreshImported" title="Download the imported lists again now">Update now</button>
+        </div>
+        <ul id="importedStatus" class="small"></ul>
+    </div>
+    <div class="card">
+        <h2>Updating filter lists</h2>
+        <p class="small">Filter lists are compiled into Chrome's native blocking format when the extension is built.
+        To get the latest filters, run <span class="mono">update-lists.cmd</span> in the extension folder; for daily automatic
+        updates, run <span class="mono">tools\auto-update.ps1 -Install</span> once. AdBlocker then reloads itself with the new
+        filters at the next browser start or when the computer is idle.</p>
+        <p class="small muted">Lists built: <span id="builtDate"></span></p>
+    </div>
+</section>
+
+<!-- My filters -->
+<section id="pane-custom" class="pane">
+    <div class="toolbar">
+        <div class="muted small">One filter per line, uBlock Origin syntax: <span class="mono">||ads.example.com^</span>,
+            <span class="mono">example.com##.banner</span>, <span class="mono">example.com##+js(set, foo, false)</span>…</div>
+        <div class="buttons">
+            <button id="revertCustom" disabled>Revert</button>
+            <button id="applyCustom" class="primary" disabled>Apply changes</button>
+        </div>
+    </div>
+    <textarea id="customFilters" spellcheck="false" wrap="off" placeholder="! My filters"></textarea>
+    <label class="row"><input type="checkbox" id="trustCustom"> Allow filters requiring trust (trusted-* scriptlets, uritransform…)</label>
+    <div id="customResult" class="small"></div>
+</section>
+
+<!-- My rules (dynamic filtering) -->
+<section id="pane-rules" class="pane">
+    <div class="toolbar">
+        <div class="muted small">Dynamic filtering rules, uBlock Origin syntax: <span class="mono">source destination type action</span>,
+            e.g. <span class="mono">* * 3p-script block</span>, <span class="mono">example.com * 3p-script noop</span>,
+            <span class="mono">* ads.example.net * block</span>. Types: <span class="mono">* image 3p inline-script 1p-script 3p-script 3p-frame</span>;
+            actions: <span class="mono">block allow noop</span>.
+            URL rules (also created from the logger): <span class="mono">example.com https://cdn.example.net/lib/ script allow</span>
+            (block/allow; the URL matches by prefix and takes precedence over everything else).</div>
+    </div>
+    <div class="rules-grid">
+        <div>
+            <div class="rules-head"><h3>Permanent rules</h3>
+                <div class="buttons"><button id="revertPerm" disabled>Revert</button><button id="savePerm" class="primary" disabled>Save</button></div></div>
+            <textarea id="permRules" spellcheck="false" wrap="off" placeholder="* * 3p-frame block"></textarea>
+        </div>
+        <div>
+            <div class="rules-head"><h3>Temporary rules <span id="rulesPending" class="badge"></span></h3>
+                <div class="buttons"><button id="revertTemp" title="Drop the temporary changes (back to the permanent rules)" disabled>Revert</button>
+                <button id="commitTemp" class="primary" title="Make the temporary changes permanent" disabled>Commit</button></div></div>
+            <textarea id="tempRules" spellcheck="false" wrap="off" readonly></textarea>
+        </div>
+    </div>
+    <div id="rulesResult" class="small"></div>
+    <p class="muted small">Changes made in the popup are temporary until saved: they last until the browser closes.
+    <span class="mono">block</span> and <span class="mono">allow</span> override the filter lists; <span class="mono">noop</span> cancels less specific dynamic rules and lets the filter lists decide.</p>
+</section>
+
+<!-- Trusted sites -->
+<section id="pane-trusted" class="pane">
+    <div class="toolbar">
+        <div class="muted small">No filtering at all on these sites (and their subdomains). One hostname per line.</div>
+        <div class="buttons">
+            <button id="revertTrusted" disabled>Revert</button>
+            <button id="applyTrusted" class="primary" disabled>Apply changes</button>
+        </div>
+    </div>
+    <textarea id="trustedSites" spellcheck="false" placeholder="example.com"></textarea>
+</section>
+
+<!-- About -->
+<section id="pane-about" class="pane">
+    <div class="card">
+        <h2>AdBlocker <span id="version" class="badge"></span></h2>
+        <p>A content blocker for Chrome (Manifest V3) compatible with uBlock Origin's filter syntax:
+        network filtering (compiled to Chrome's declarativeNetRequest engine), cosmetic and procedural cosmetic filtering,
+        scriptlet injection, redirect resources, pop-up blocking, element picker and request logger —
+        plus dedicated YouTube and Twitch ad blocking.</p>
+        <p class="small muted">Blocked since install: <b id="lifetime"></b></p>
+    </div>
+    <div class="card">
+        <h2>Filter lists</h2>
+        <p class="small">Filter lists are the work of their respective maintainers and are distributed under their own licenses:
+        uBlock Origin filters (GPLv3), EasyList / EasyPrivacy (GPLv3 / CC BY-SA 3.0), Peter Lowe's list,
+        Online Malicious URL Blocklist (CC0), AdGuard filters (GPLv3).</p>
+    </div>
+    <div class="card">
+        <h2>License</h2>
+        <p class="small">Free software under the GNU GPL, version 3 or later:
+        <a href="https://github.com/rockenrooster/AdBlocker" target="_blank" rel="noopener">source code</a>.
+        The scriptlets and several surrogate scripts are derived from
+        <a href="https://github.com/gorhill/uBlock" target="_blank" rel="noopener">uBlock Origin</a>,
+        Copyright (C) Raymond Hill. AdBlocker is not affiliated with uBlock Origin.</p>
+    </div>
+</section>
+</main>
+
+<script src="dashboard.js" type="module"></script>
+</body>
+</html>

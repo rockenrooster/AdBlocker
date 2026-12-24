@@ -1,0 +1,54 @@
+! Title: AdBlocker – YouTube & Twitch extras
+! Description: Built-in filters complementing the uBlock Origin / EasyList
+!   filters for YouTube and Twitch. Video ads themselves are handled by the
+!   filter lists' scriptlets and by the extension's dedicated modules.
+! Syntax: uBlock Origin
+
+! ---------------------------------------------------------------------------
+! YouTube – page and feed ads
+youtube.com,youtube-nocookie.com##ytd-ad-slot-renderer
+youtube.com##ytd-rich-item-renderer:has(> #content > ytd-ad-slot-renderer)
+youtube.com##ytd-rich-section-renderer:has(ytd-ad-slot-renderer)
+youtube.com##ytd-in-feed-ad-layout-renderer
+youtube.com##ytd-banner-promo-renderer
+youtube.com###masthead-ad
+youtube.com##ytd-promoted-sparkles-web-renderer
+youtube.com##ytd-promoted-sparkles-text-search-renderer
+youtube.com##ytd-promoted-video-renderer
+youtube.com##ytd-compact-promoted-video-renderer
+youtube.com##ytd-display-ad-renderer
+youtube.com##ytd-action-companion-ad-renderer
+youtube.com##ytd-player-legacy-desktop-watch-ads-renderer
+youtube.com##ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-ads"]
+youtube.com##ytd-search-pyv-renderer
+youtube.com##ytd-statement-banner-renderer
+youtube.com##ytd-video-masthead-ad-v3-renderer
+youtube.com##ytd-primetime-promo-renderer
+youtube.com##.ytd-carousel-ad-renderer
+youtube.com##ytd-companion-slot-renderer
+youtube.com##.ytp-ad-overlay-container
+youtube.com##.ytp-ad-image-overlay
+youtube.com##.ytp-ad-text-overlay
+! YouTube – anti-adblock dialog (the dedicated module also removes it and resumes playback)
+youtube.com##ytd-enforcement-message-view-model
+youtube.com##tp-yt-paper-dialog:has(> #contentWrapper > ytd-enforcement-message-view-model)
+! YouTube mobile / music / kids
+m.youtube.com##ytm-promoted-sparkles-web-renderer
+m.youtube.com##ytm-promoted-video-renderer
+m.youtube.com##ad-slot-renderer
+m.youtube.com##ytm-companion-ad-renderer
+music.youtube.com##ytmusic-mealbar-promo-renderer
+youtubekids.com##ytk-promoted-video-renderer
+
+! ---------------------------------------------------------------------------
+! Twitch – display ads and ad UI (stream ads are handled by the Twitch module)
+twitch.tv##.stream-display-ad__wrapper
+twitch.tv##[data-test-selector="sda-wrapper"]
+twitch.tv##[data-a-target="video-ad-label"]
+twitch.tv##[data-a-target="video-ad-countdown"]
+twitch.tv##[data-test-selector="ad-banner-default-id"]
+twitch.tv##.player-ad-notice
+twitch.tv##[data-a-target="outstream-ax-overlay"]
+twitch.tv##div[data-test-selector="sad-overlay"]
+twitch.tv##.video-player__overlay a[href*="/turbo"]:upward(.player-overlay-background)
+||edge.ads.twitch.tv^
