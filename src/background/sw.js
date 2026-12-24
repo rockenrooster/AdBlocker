@@ -12,6 +12,7 @@ import {
 import * as firewall from './firewall.js';
 import { cloudInfo, cloudPush, cloudPull } from './cloud.js';
 import { applyTwitchProxy, twitchProxyStatus, parseProxy, twitchProxyInUse, reportSlowPlaylists } from './twitch-proxy.js';
+import { checkAppUpdate, appUpdateStatus } from './app-update.js';
 import { FW_TYPES } from '../core/firewall.js';
 import { urlskipTarget } from '../core/urlskip.js';
 import * as cosmetic from './cosmetic.js';
@@ -190,7 +191,7 @@ async function checkForNewBuild(reason) {
 }
 
 chrome.alarms.onAlarm.addListener(alarm => {
-    if (alarm.name === 'build-check') { checkForNewBuild('alarm'); applyTwitchProxy(); }
+    if (alarm.name === 'build-check') { checkForNewBuild('alarm'); applyTwitchProxy(); checkAppUpdate(); }
     if (alarm.name === 'twitch-proxy-resume') { applyTwitchProxy(); }
     if (alarm.name === 'imported-lists') { refreshImportedLists(false).catch(e => console.warn('imported lists', e)); }
 });
@@ -443,6 +444,7 @@ const handlers = {
         };
     },
     'popup:getState': msg => popupState(msg.tabId),
+    'popup:getAppUpdate': () => appUpdateStatus(),
     'popup:setTrusted': async msg => { await setTrusted(normalizeHostname(msg.hostname), msg.trusted); return true; },
     'popup:setSwitch': async msg => { await setSwitch(normalizeHostname(msg.hostname), msg.name, msg.value); return true; },
     'popup:launch': async msg => {
@@ -531,6 +533,8 @@ const handlers = {
     },
     'dashboard:getTwitchProxy': () => twitchProxyStatus(),
     'dashboard:getState': () => dashboardState(),
+    'dashboard:getAppUpdate': () => appUpdateStatus(),
+    'dashboard:checkAppUpdate': async () => { await checkAppUpdate({ force: true }); return appUpdateStatus(); },
     'dashboard:setLists': msg => setListEnabled(msg.changes || {}),
     'dashboard:setCustomFilters': async msg => {
         const c = await setCustomFilters(String(msg.text || ''), msg.trusted);

@@ -34,6 +34,7 @@
         <label class="row"><input type="checkbox" data-setting="popupBlocking"> Block unwanted pop-ups (pop-up filters)</label>
         <label class="row"><input type="checkbox" data-setting="strictBlocking"> Strict blocking: warn before opening a blocked site</label>
         <label class="row"><input type="checkbox" data-setting="advancedUser"> I am an advanced user: show dynamic filtering in the popup</label>
+        <label class="row"><input type="checkbox" data-setting="checkAppUpdates"> Check once a day for a new version of AdBlocker (asks github.com, which sees your IP address)</label>
     </div>
     <div class="card">
         <h2>Privacy</h2>
@@ -193,6 +194,11 @@
         scriptlet injection, redirect resources, pop-up blocking, element picker and request logger —
         plus dedicated YouTube and Twitch ad blocking.</p>
         <p class="small muted">Blocked since install: <b id="lifetime"></b></p>
+        <div class="buttons">
+            <button id="checkAppUpdate">Check for updates</button>
+            <button id="openAppUpdate" class="primary hidden">Download update</button>
+        </div>
+        <p id="appUpdateStatus" class="small" role="status"></p>
     </div>
     <div class="card">
         <h2>Filter lists</h2>

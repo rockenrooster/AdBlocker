@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "AdBlocker",
   "short_name": "AdBlocker",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Fast, efficient content blocker: uBlock Origin-compatible filters, element picker, logger, YouTube and Twitch ad blocking.",
   "minimum_chrome_version": "141",
   "icons": {

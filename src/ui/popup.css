@@ -9,6 +9,8 @@ header {
 }
 header h1 { font-size: 14px; flex: 1; }
 .icon-btn { padding: 4px 6px; display: inline-flex; align-items: center; }
+#appUpdate { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 10px 10px 0; font-weight: 600; }
+#appUpdate button { padding: 3px 8px; }
 main { padding: 10px; display: flex; flex-direction: column; gap: 10px; }
 #unsupported { padding: 16px 12px; text-align: center; }
 

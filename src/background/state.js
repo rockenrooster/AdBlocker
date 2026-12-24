@@ -19,6 +19,7 @@ export const DEFAULT_SETTINGS = Object.freeze({
     twitchRecording: true,     // commercial breaks: show the stream from the broadcast's recording
     perSite: {},               // host -> { noCosmetic, noPopups, noFonts, noScripting }
     contextMenu: true,
+    checkAppUpdates: true,     // ask GitHub once a day for a newer version of AdBlocker
     advancedUser: false,       // show the dynamic filtering matrix in the popup
     firewallRules: '',         // permanent dynamic filtering rules (uBO syntax)
     blockCspReports: false,    // privacy: block CSP violation reports

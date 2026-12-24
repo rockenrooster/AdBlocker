@@ -21,6 +21,12 @@ and run it. No administrator rights are needed.
 
 Turn off any other ad blocker, so the two don't interfere.
 
+**New versions:** AdBlocker asks GitHub once a day whether there is a newer
+version, and the popup then shows a **Download** button. Run the new installer:
+it updates your copy and keeps your settings. Nothing is installed without you.
+The request holds nothing about you, but GitHub sees your IP address, as with
+any website; turn it off in Settings > General.
+
 To remove it: Windows Settings > Apps > AdBlocker, then **Remove** in
 `chrome://extensions`.
 
@@ -32,7 +38,8 @@ To remove it: Windows Settings > Apps > AdBlocker, then **Remove** in
    **Load unpacked** and select that folder.
 
 This copy doesn't update its filter lists by itself: download the zip again
-from time to time, or [build it](#building).
+from time to time, or [build it](#building). To update, replace the files in the
+same folder, then click the reload arrow on AdBlocker in `chrome://extensions`.
 
 Requires Chrome 141 or later.
 
@@ -287,6 +294,7 @@ npm run test:e2e          extension end-to-end tests (local pages)
 npm run test:live         YouTube and Twitch on the live sites
 node tools/e2e/features.mjs   dynamic filtering, $header, $urlskip, $popunder, $top, $ipaddress,
                               imported lists, cloud storage
+node tools/e2e/app-update.mjs the new-version check and notice, and the installer's steps page
 node tools/e2e/selfupdate.mjs the extension reloads itself onto a rebuilt dist/
 pwsh tools/e2e/installer-ui.ps1      the installer's messages and flows, in a test folder, on a hidden desktop
 pwsh tools/e2e/installer-system.ps1  a real install (Start menu, Settings entry, the daily task run once),

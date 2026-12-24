@@ -207,6 +207,13 @@ async function init() {
     setInterval(refresh, 1500);
 }
 
+send({ type: 'popup:getAppUpdate' }).then(u => {
+    if (!u?.available || u.on === false) { return; }
+    $('appUpdateText').textContent = `Update available: ${u.available}`;
+    $('appUpdateBtn').addEventListener('click', () => { chrome.tabs.create({ url: u.url }); window.close(); });
+    $('appUpdate').classList.remove('hidden');
+}).catch(() => {});
+
 $('openDashboard').addEventListener('click', () => {
     chrome.runtime.openOptionsPage();
     window.close();

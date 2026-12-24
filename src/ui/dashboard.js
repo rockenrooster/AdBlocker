@@ -428,8 +428,26 @@ async function load() {
     await loadRules();
     await renderCloud();
     $('version').textContent = `v${state.version}`;
+    renderAppUpdate(await send({ type: 'dashboard:getAppUpdate' }));
     $('lifetime').textContent = fmt(state.lifetime);
 }
+
+function renderAppUpdate(u) {
+    const when = u.checked ? new Date(u.checked).toLocaleString() : '';
+    $('appUpdateStatus').textContent = u.available
+        ? `Version ${u.available} is available. Run the new installer: your settings are kept.`
+        : u.failed ? 'GitHub could not be reached: try again later.'
+        : when ? `AdBlocker is up to date (checked ${when}).` : '';
+    $('openAppUpdate').classList.toggle('hidden', !u.available);
+    $('openAppUpdate').onclick = () => { chrome.tabs.create({ url: u.url }); };
+}
+
+$('checkAppUpdate').addEventListener('click', async () => {
+    const b = $('checkAppUpdate');
+    b.disabled = true;
+    $('appUpdateStatus').textContent = 'Checking…';
+    try { renderAppUpdate(await send({ type: 'dashboard:checkAppUpdate' })); } finally { b.disabled = false; }
+});
 
 const paneFromHash = () => {
     const name = location.hash.slice(1);
